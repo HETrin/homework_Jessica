@@ -22,7 +22,22 @@ Points[8] <- 57
 // ---------------------------------------------------------------
 FUNCTION BubbleSort(BYREF A : ARRAY[1:8] OF INTEGER) RETURNS INTEGER
     // TODO
-    RETURN 0
+    DECLARE count,i,j:INTEGER  
+    i<-1
+    j<-1
+    FOR i <-1 TO 7
+        count<-0
+        FOR j<-1 TO 8-i
+            IF A[j]>A[j+1] THEN
+                swap A[j] and A[j+1]
+                count<-count+1
+            ENDIF
+        NEXT j
+        IF count = 0 THEN
+            RETURN i
+        ENDIF
+    NEXT i
+    RETURN 8
 ENDFUNCTION
 
 
@@ -31,6 +46,13 @@ ENDFUNCTION
 // ---------------------------------------------------------------
 FUNCTION LinearSearch(A : ARRAY[1:8] OF INTEGER, Key : INTEGER) RETURNS INTEGER
     // TODO
+    DECLARE index:INTEGER
+    index<-1
+    FOR index<- 1 TO 8
+        IF A[index]=Key THEN
+            RETURN index
+        ENDIF
+    NEXT index
     RETURN 0
 ENDFUNCTION
 
@@ -39,8 +61,8 @@ ENDFUNCTION
 // Written answers - complete the comments below.
 //
 // (a) 4 marks - the array after pass 1 and after pass 2.
-//     Pass 1: __________________________________________________
-//     Pass 2: __________________________________________________
+//     Pass 1: __{35,48,27,51,44,39,57,62}________________________________________________
+//     Pass 2: __{35,27,48,44,39,51,57,62}________________________________________________
 //
 // (c) 6 marks - number of comparisons.
 //     Number of passes made by BubbleSort on Points: ______
