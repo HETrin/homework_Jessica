@@ -38,6 +38,13 @@ Count <- 7
 // ---------------------------------------------------------------
 FUNCTION FindTitle(BTitle : STRING) RETURNS INTEGER
     // TODO
+    DECLARE index:INTEGER
+    index<- 1
+    FOR index<- 1 TO count
+        IF titles[index]=BTitle THEN
+            RETURN index
+        ENDIF
+    NEXT index
     RETURN 0
 ENDFUNCTION
 
@@ -49,6 +56,19 @@ ENDFUNCTION
 // ---------------------------------------------------------------
 PROCEDURE InsertTitle(Position : INTEGER, BTitle : STRING)
     // TODO
+    IF titles[LENGTH(titles)] = "" THEN 
+        DECLARE index:INTEGER
+        index<- Position
+        count<-count+1
+        FOR index <- count TO Position+1 STEP -1
+            IF index > 1 THEN
+                titles[index] <- titles[index-1]
+                copies[index] <- copies[index-1]
+            ENDIF
+        NEXT index
+        titles[Position] <- Btitle
+        copies[Position] <- 0
+    ENDIF
 ENDPROCEDURE
 
 
@@ -58,6 +78,15 @@ ENDPROCEDURE
 // ---------------------------------------------------------------
 PROCEDURE RemoveTitle(Position : INTEGER)
     // TODO
+    DECLARE index:INTEGER
+    index <-position
+    count <-count-1
+    FOR index<-position TO count
+        titles[index]<-titles[index+1]
+        copies[index]<-copies[index+1]
+    NEXT index
+    titles[count+1]<-""
+    copies[count+1]<-0
 ENDPROCEDURE
 
 
@@ -67,11 +96,16 @@ ENDPROCEDURE
 // ---------------------------------------------------------------
 PROCEDURE RemoveByTitle(BTitle : STRING)
     // TODO
+    DECLARE index:INTEGER
+    index<-FindTitle(BTitle)
+    IF index>0 THEN
+        CALL RemoveTitle(index)
+    ENDIF
 ENDPROCEDURE
 
 
 // ---------------------------------------------------------------
 // Trace check (write your answers as comments):
-// After InsertTitle(3, "Moby"): Titles[3] = ______, Count = ______
-// After RemoveTitle(1):         Titles[1] = ______, Count = ______
+// After InsertTitle(3, "Moby"): Titles[3] = __"Moby"____, Count = __8____
+// After RemoveTitle(1):         Titles[1] = __Emma____, Count = __7____
 // ---------------------------------------------------------------
