@@ -107,5 +107,5 @@ ENDPROCEDURE
 // ---------------------------------------------------------------
 // Trace check (write your answers as comments):
 // After InsertTitle(3, "Moby"): Titles[3] = __"Moby"____, Count = __8____
-// After RemoveTitle(1):         Titles[1] = __Emma____, Count = __7____
+// After RemoveTitle(1):         Titles[1] = __"Emma"____, Count = __7____
 // ---------------------------------------------------------------
